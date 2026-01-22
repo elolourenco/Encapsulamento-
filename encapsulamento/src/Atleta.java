@@ -3,82 +3,58 @@ import java.time.LocalDate;
 public class Atleta {
 
     public String nome;
-    public String  posicao;
-    public int dataDeNascimento;
+    public String posicao;
+    public int anoNascimento; // Sugestão: mudar nome para clareza
     public String nacionalidade;
     public int altura;
     public int peso;
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getPosicao() {
-        return posicao;
-    }
-
-    public void setPosicao(String posicao) {
-        this.posicao = posicao;
-    }
-
-    public int getDataDeNascimento() {
-        return dataDeNascimento;
-    }
-
-    public void setDataDeNascimento(int dataDeNascimento) {
-        this.dataDeNascimento = dataDeNascimento;
-    }
-
-    public String getNacionalidade() {
-        return nacionalidade;
-    }
-
-    public void setNacionalidade(String nacionalidade) {
-        this.nacionalidade = nacionalidade;
-    }
-
-    public int getAltura() {
-        return altura;
-    }
-
-    public void setAltura(int altura) {
-        this.altura = altura;
-    }
-
-    public int getPeso() {
-        return peso;
-    }
-
-    public void setPeso(int peso) {
-        this.peso = peso;
-    }
-    public String obterTodosDados() {
-        int idade = 1990 - this.dataDeNascimento;
-        double faixaEtaria = calcularIdade();
-
-        public static void main(String[] args) {
-            Atleta a = new Atleta();
-            a.setNome("Ester");
-            a.setNacionalidade("Brasil");
-            a.setDataDeNascimento(1990);
-            a.setPosicao("Zagueiro");
-            a.setAltura(170);
-            a.setPeso(100);
-
-
-            System.out.println(a.obterTodosDados());
-        }
-    }
-
 
     public int calcularIdade() {
         int anoAtual = LocalDate.now().getYear();
-        return anoAtual - this.dataDeNascimento;
+        return anoAtual - this.anoNascimento;
     }
 
 
+    public String calcularAposentadoria() {
+        int idadeAtual = calcularIdade();
+        int idadeAposentadoria = 0;
+
+        String pos = this.posicao.toLowerCase();
+
+        if (pos.equals("defesa") || pos.equals("zagueiro")) {
+            idadeAposentadoria = 40;
+        } else if (pos.equals("meio-campo")) {
+            idadeAposentadoria = 38;
+        } else if (pos.equals("atacante")) {
+            idadeAposentadoria = 35;
+        } else {
+            return "Posição não reconhecida para cálculo de aposentadoria.";
+        }
+
+        int anosRestantes = idadeAposentadoria - idadeAtual;
+
+        if (anosRestantes <= 0) {
+            return "O jogador já atingiu a idade de aposentadoria!";
+        } else {
+            return "Faltam " + anosRestantes + " anos para a aposentadoria.";
+        }
+    }
+
+    public String obterTodosDados() {
+        return "Atleta: " + nome +
+                "\nIdade: " + calcularIdade() +
+                "\nPosição: " + posicao +
+                "\nStatus: " + calcularAposentadoria();
+    }
+
+
+    public static void main(String[] args) {
+        Atleta a = new Atleta();
+        a.nome = "Ester";
+        a.anoNascimento = 1995;
+        a.posicao = "Defesa";
+
+        System.out.println(a.obterTodosDados());
+    }
 }

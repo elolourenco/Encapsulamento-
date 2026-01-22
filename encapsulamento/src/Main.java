@@ -1,15 +1,23 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        // 1. Criamos uma instância (objeto) da classe Atleta
+        Atleta jogador = new Atleta();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        // 2. Preenchemos os dados do jogador
+        jogador.nome = "Ester Oliveira";
+        jogador.anoNascimento = 1995;
+        jogador.posicao = "Zagueiro"; // Pode ser "Defesa", "Meio-campo" ou "Atacante"
+        jogador.nacionalidade = "Brasil";
+        jogador.altura = 170;
+        jogador.peso = 65;
+
+        // 3. Chamamos o método que exibe as informações e o cálculo de aposentadoria
+        System.out.println("--- Dados do Atleta ---");
+        System.out.println(jogador.obterTodosDados());
+
+        // Exemplo extra: acessando apenas a idade se desejar
+        // int idade = jogador.calcularIdade();
+        // System.out.println("Idade calculada isoladamente: " + idade);
     }
+
 }
